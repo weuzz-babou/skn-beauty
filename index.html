@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKN Beauty — Beauty & Dress | Dakar</title>
+<meta name="description" content="SKN Univers Beauty and Dress — Hijabs, Abayas, Kimonos, Pose de cils, Ongles, Maquillage. Guédiaway Hamo 6, Dakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rose:#D4758F;--rose-light:#F2D6DE;--rose-deep:#8B3A52;--cream:#FAF6F3;--muted:#7A6870;--dark:#2C1A22;--gold:#C9A96E}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+nav{background:var(--dark);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Cormorant Garamond',serif;color:var(--rose-light);font-size:1.4rem;font-weight:300;letter-spacing:3px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;cursor:pointer}
+.nav-links a:hover{color:var(--gold)}
+.cart-btn{background:var(--rose);color:#fff;border:none;padding:8px 16px;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;border-radius:2px}
+.cart-count{background:var(--gold);color:var(--dark);border-radius:50%;width:18px;height:18px;font-size:0.65rem;display:inline-flex;align-items:center;justify-content:center;font-weight:500;margin-left:4px}
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#4a2535 60%,#6b3048 100%);min-height:420px;display:flex;align-items:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(212,117,143,0.15) 0%,transparent 70%)}
+.hero-content{flex:1;max-width:500px;position:relative;z-index:1}
+.hero-tag{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:#fff;line-height:1.1;margin-bottom:1rem}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-sub{color:rgba(255,255,255,0.6);font-size:0.9rem;line-height:1.7;margin-bottom:2rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--rose);color:#fff;border:none;padding:12px 28px;font-family:'Jost',sans-serif;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background 0.3s}
+.btn-primary:hover{background:var(--rose-deep)}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.4);padding:12px 28px;font-family:'Jost',sans-serif;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-right{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-badge{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:2rem;text-align:center}
+.hero-badge .big{font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--rose);font-style:italic}
+.hero-badge p{color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;margin-top:0.5rem}
+.promo-banner{background:var(--gold);padding:1rem 2rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.promo-banner p{font-size:0.85rem;color:var(--dark);letter-spacing:1px}
+.section{padding:3rem 2rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--dark);margin-bottom:0.3rem}
+.section-sub{color:var(--muted);font-size:0.85rem;margin-bottom:2rem}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.cat-card{border-radius:8px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:3/4;display:flex;align-items:flex-end;transition:transform 0.3s}
+.cat-card:hover{transform:translateY(-4px)}
+.cat-card.beauty{background:linear-gradient(160deg,#c97a9a 0%,#8b3a52 100%)}
+.cat-card.hijab{background:linear-gradient(160deg,#9b7fa8 0%,#5c3d6e 100%)}
+.cat-card.abaya{background:linear-gradient(160deg,#a08060 0%,#5c3d28 100%)}
+.cat-card.acc{background:linear-gradient(160deg,#c9a96e 0%,#7a5c2a 100%)}
+.cat-card.kimono{background:linear-gradient(160deg,#7a9ab0 0%,#2a4a5c 100%)}
+.cat-card.new{background:linear-gradient(160deg,#d4758f 0%,#4a2535 100%)}
+.cat-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:3.5rem;opacity:0.3}
+.cat-label{width:100%;padding:1rem;background:linear-gradient(transparent,rgba(0,0,0,0.6));color:#fff}
+.cat-label strong{display:block;font-size:0.9rem;font-weight:500;letter-spacing:1px}
+.cat-label span{font-size:0.75rem;opacity:0.7}
+.beauty-section{background:var(--dark);padding:3rem 2rem}
+.beauty-section .section-title{color:var(--rose-light)}
+.beauty-section .section-sub{color:rgba(255,255,255,0.4)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.service-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:1.5rem;cursor:pointer;transition:all 0.3s;display:flex;gap:1rem;align-items:flex-start}
+.service-card:hover{border-color:var(--rose);background:rgba(212,117,143,0.08)}
+.svc-icon{font-size:2rem;min-width:48px;text-align:center}
+.svc-name{color:#fff;font-size:0.95rem;font-weight:500;margin-bottom:4px}
+.svc-desc{color:rgba(255,255,255,0.5);font-size:0.8rem;line-height:1.5}
+.svc-price{color:var(--gold);font-size:0.85rem;font-family:'Cormorant Garamond',serif;margin-top:6px}
+.book-btn{background:var(--rose);color:#fff;border:none;padding:6px 14px;font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-top:8px;font-family:'Jost',sans-serif}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.product-card{background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;transition:box-shadow 0.3s;border:1px solid #f0e8ec}
+.product-card:hover{box-shadow:0 8px 30px rgba(212,117,143,0.15)}
+.prod-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.prod-badge{position:absolute;top:10px;left:10px;background:var(--rose);color:#fff;font-size:0.65rem;padding:3px 8px;border-radius:2px;letter-spacing:1px;text-transform:uppercase}
+.prod-info{padding:1rem}
+.prod-name{font-size:0.9rem;font-weight:500;color:var(--dark);margin-bottom:4px}
+.prod-cat{font-size:0.75rem;color:var(--muted);margin-bottom:8px}
+.prod-footer{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--rose-deep);font-weight:500}
+.add-cart{background:var(--dark);color:#fff;border:none;padding:7px 14px;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px;font-family:'Jost',sans-serif;transition:background 0.3s}
+.add-cart:hover{background:var(--rose)}
+.appt-section{background:var(--rose-light);padding:3rem 2rem}
+.appt-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.appt-form{background:#fff;border-radius:12px;padding:2rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:1px solid #e8d8de;border-radius:4px;font-family:'Jost',sans-serif;font-size:0.9rem;color:var(--dark);background:#faf6f3;outline:none;transition:border-color 0.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--rose)}
+.submit-btn{width:100%;background:var(--rose-deep);color:#fff;border:none;padding:14px;font-family:'Jost',sans-serif;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;margin-top:0.5rem;transition:background 0.3s}
+.submit-btn:hover{background:var(--dark)}
+.page{display:none}
+.page.active{display:block}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--dark);color:#fff;padding:1rem 1.5rem;border-radius:8px;font-size:0.85rem;transform:translateX(150%);transition:transform 0.4s;z-index:999;border-left:3px solid var(--rose)}
+.toast.show{transform:translateX(0)}
+footer{background:#1a0f14;padding:2.5rem 2rem;color:rgba(255,255,255,0.5)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.footer-col h4{color:#fff;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col li{font-size:0.82rem;margin-bottom:6px}
+.footer-col a{color:rgba(255,255,255,0.5);text-decoration:none}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{flex-direction:column;text-align:center}
+  .hero-right{margin-top:2rem}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
+  .appt-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✓ Ajouté au panier</div>
+
+<nav>
+  <span class="nav-logo">SKN <span>Beauty</span></span>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Accueil</a></li>
+    <li><a onclick="showPage('boutique')">Boutique</a></li>
+    <li><a onclick="showPage('beaute')">Beauté</a></li>
+    <li><a onclick="showPage('rdv')">Rendez-vous</a></li>
+  </ul>
+  <button class="cart-btn" onclick="showPage('panier')">Panier <span class="cart-count" id="cartCount">0</span></button>
+</nav>
+
+<div class="promo-banner">
+  <p>🌸 <strong>Livraison gratuite</strong> à Dakar dès 25 000 FCFA</p>
+  <p>✨ Réservez vos soins — <strong>-10% première visite</strong></p>
+  <p>📍 <strong>Guédiaway Hamo 6</strong> · +221 78 636 55 41</p>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">Beauty & Dress — Dakar, Sénégal</p>
+      <h1 class="hero-title">Soyez belle,<br><em>soyez vous</em></h1>
+      <p class="hero-sub">Hijabs, abayas, kimonos & accessoires. Pose de cils, ongles, maquillage. Tout ce dont vous avez besoin pour rayonner.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('boutique')">Découvrir la boutique</button>
+        <button class="btn-outline" onclick="showPage('rdv')">Prendre rendez-vous</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-badge">
+        <div class="big">SJ</div>
+        <p>Be pretty · Be classy · Be SKN</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Nos univers</h2>
+    <p class="section-sub">Mode modeste & soins de beauté premium</p>
+    <div class="cat-grid">
+      <div class="cat-card beauty" onclick="showPage('beaute')"><div class="cat-icon">💄</div><div class="cat-label"><strong>Beauté & Soins</strong><span>Cils · Ongles · Makeup</span></div></div>
+      <div class="cat-card hijab" onclick="filterAndShow('hijab')"><div class="cat-icon">🧣</div><div class="cat-label"><strong>Hijabs</strong><span>Toutes matières</span></div></div>
+      <div class="cat-card abaya" onclick="filterAndShow('abaya')"><div class="cat-icon">👗</div><div class="cat-label"><strong>Abayas & Jalabs</strong><span>Élégance modeste</span></div></div>
+      <div class="cat-card kimono" onclick="filterAndShow('kimono')"><div class="cat-icon">🥻</div><div class="cat-label"><strong>Kimonos</strong><span>Style & légèreté</span></div></div>
+      <div class="cat-card acc" onclick="filterAndShow('accessoires')"><div class="cat-icon">💍</div><div class="cat-label"><strong>Accessoires</strong><span>Bijoux & épingles</span></div></div>
+      <div class="cat-card new" onclick="showPage('boutique')"><div class="cat-icon">⭐</div><div class="cat-label"><strong>Nouveautés</strong><span>Collection printemps</span></div></div>
+    </div>
+  </div>
+
+  <div class="section" style="background:#fff">
+    <h2 class="section-title">Coups de cœur</h2>
+    <p class="section-sub">Sélection de la semaine</p>
+    <div class="products-grid" id="featuredProducts"></div>
+  </div>
+
+  <div class="beauty-section">
+    <h2 class="section-title">Nos soins beauté</h2>
+    <p class="section-sub">Sur rendez-vous — Guédiaway Hamo 6, Dakar</p>
+    <div class="services-grid" id="servicesHome"></div>
+  </div>
+</div>
+
+<!-- BOUTIQUE -->
+<div class="page" id="page-boutique">
+  <div class="section">
+    <h2 class="section-title">Notre boutique</h2>
+    <div style="display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap" id="filterBtns"></div>
+    <div class="products-grid" id="allProducts"></div>
+  </div>
+</div>
+
+<!-- BEAUTÉ -->
+<div class="page" id="page-beaute">
+  <div class="beauty-section" style="min-height:100vh">
+    <h2 class="section-title">Espace Beauté</h2>
+    <p class="section-sub" style="margin-bottom:2rem">Réservez votre soin en ligne — nous vous rappelons pour confirmer</p>
+    <div class="services-grid" id="beauteServices"></div>
+  </div>
+</div>
+
+<!-- RDV -->
+<div class="page" id="page-rdv">
+  <div class="appt-section" style="min-height:100vh">
+    <h2 class="section-title" style="margin-bottom:0.3rem">Prendre rendez-vous</h2>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:2rem">Réservez votre soin beauté en ligne</p>
+    <div class="appt-wrap">
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:1rem">Votre moment bien-être vous attend</h3>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:1.5rem">Chez SKN Beauty, chaque cliente est une reine. Nos expertes sont là pour sublimer votre beauté naturelle.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--muted)">
+          <span>📍 Guédiaway Hamo 6, Dakar</span>
+          <span>📱 +221 78 636 55 41</span>
+          <span>🕐 Lun–Sam: 9h–20h</span>
+        </div>
+      </div>
+      <div class="appt-form">
+        <div class="form-group"><label>Nom complet</label><input type="text" id="rdvNom" placeholder="Votre nom"></div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" id="rdvTel" placeholder="+221 XX XXX XX XX"></div>
+        <div class="form-group"><label>Soin souhaité</label>
+          <select id="rdvSoin">
+            <option>Pose de cils</option>
+            <option>Pose d'ongles</option>
+            <option>Maquillage complet</option>
+            <option>Soin du visage</option>
+            <option>Épilation</option>
+            <option>Coiffure</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Date souhaitée</label><input type="date" id="rdvDate"></div>
+        <div class="form-group"><label>Message (optionnel)</label><textarea id="rdvMsg" rows="3" placeholder="Précisez vos attentes..." style="resize:none"></textarea></div>
+        <button class="submit-btn" onclick="submitRdv()">Confirmer le rendez-vous</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANIER -->
+<div class="page" id="page-panier">
+  <div class="section" style="min-height:100vh">
+    <h2 class="section-title">Mon panier</h2>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="nav-logo" style="display:block;margin-bottom:0.8rem">SKN <span>Beauty</span></span>
+      <p style="font-size:0.82rem;line-height:1.7;max-width:280px">"Be pretty, Be classy, Be SKN" — Votre destination mode et beauté à Dakar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="#">Hijabs</a></li><li><a href="#">Abayas</a></li>
+        <li><a href="#">Kimonos</a></li><li><a href="#">Jalabs</a></li>
+        <li><a href="#">Accessoires</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📍 Guédiawaye Hamo 6</li>
+        <li>📱 +221 78 636 55 41</li>
+        <li><a href="https://wa.me/221786365541">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SKN Beauty — Beauty & Dress, Dakar</span>
+    <span style="color:rgba(255,255,255,0.3)">sknbeauty.com</span>
+  </div>
+</footer>
+
+<script>
+const products=[
+  {id:1,name:'Hijab Chiffon Premium',cat:'hijab',price:'8 500',emoji:'🧣',badge:'Populaire',color:'#e8d4dc' },
+  {id:2,name:'Abaya Linen Élégante',cat:'abaya',price:'22 000',emoji:'👗',badge:'Nouveau',color:'#d4c8e8'},
+  {id:3,name:'Kimono Satiné',cat:'kimono',price:'15 000',emoji:'🥻',badge:null,color:'#c8d8e8'},
+  {id:4,name:'Hijab Jersey Luxe',cat:'hijab',price:'6 500',emoji:'🧣',badge:null,color:'#e8d4e0'},
+  {id:5,name:'Jalab Brodé',cat:'abaya',price:'28 000',emoji:'👘',badge:'Exclusif',color:'#e8dcc8'},
+  {id:6,name:'Set Épingles Nacrées',cat:'accessoires',price:'3 200',emoji:'💍',badge:null,color:'#f0e8c0'},
+  {id:7,name:'Hijab Soie de Médine',cat:'hijab',price:'12 000',emoji:'🧣',badge:'Top Vente',color:'#dce8d4'},
+  {id:8,name:'Abaya Dubai Premium',cat:'abaya',price:'35 000',emoji:'👗',badge:'Premium',color:'#c8d4e8'},
+  {id:9,name:'Bandeau Élastique',cat:'accessoires',price:'2 500',emoji:'🎀',badge:null,color:'#f0d8e0'},
+];
+const services=[
+  {name:'Pose de cils',desc:'Extension classique, volume russe ou mega volume',price:'À partir de 5 000 FCFA',emoji:'👁️'},
+  {name:"Pose d'ongles",desc:'Gel, acrylique, nail art personnalisé',price:'À partir de 7 000 FCFA',emoji:'💅'},
+  {name:'Maquillage',desc:'Naturel, soirée, mariage — sublimez votre look',price:'À partir de 8 000 FCFA',emoji:'💄'},
+  {name:'Soin visage',desc:'Nettoyage en profondeur, hydratation, éclat',price:'À partir de 10 000 FCFA',emoji:'✨'},
+  {name:'Épilation',desc:'Sourcils, visage, corps — finitions parfaites',price:'À partir de 2 500 FCFA',emoji:'🌸'},
+  {name:'Coiffure',desc:'Tresses, tissage, chignon, coiffure de mariage',price:'À partir de 6 000 FCFA',emoji:'👑'},
+];
+let cart=[];
+let currentFilter='tous';
+
+function renderProducts(list,id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=list.map(p=>`
+    <div class="product-card">
+      <div class="prod-img" style="background:${p.color}">
+        <span style="font-size:4rem">${p.emoji}</span>
+        ${p.badge?`<span class="prod-badge">${p.badge}</span>`:''}
+      </div>
+      <div class="prod-info">
+        <p class="prod-name">${p.name}</p>
+        <p class="prod-cat">${p.cat}</p>
+        <div class="prod-footer">
+          <span class="prod-price">${p.price} FCFA</span>
+          <button class="add-cart" onclick="addToCart(${p.id})">+ Panier</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderServices(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=services.map(s=>`
+    <div class="service-card">
+      <div class="svc-icon">${s.emoji}</div>
+      <div>
+        <p class="svc-name">${s.name}</p>
+        <p class="svc-desc">${s.desc}</p>
+        <p class="svc-price">${s.price}</p>
+        <button class="book-btn" onclick="showPage('rdv')">Réserver →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFilters(){
+  const cats=['tous','hijab','abaya','kimono','accessoires'];
+  const el=document.getElementById('filterBtns');
+  if(!el)return;
+  el.innerHTML=cats.map(c=>`
+    <button onclick="filterProducts('${c}')" style="padding:8px 18px;border-radius:20px;border:1px solid ${currentFilter===c?'#8B3A52':'#e0ccd4'};background:${currentFilter===c?'#8B3A52':'#fff'};color:${currentFilter===c?'#fff':'#7A6870'};cursor:pointer;font-size:0.8rem;font-family:'Jost',sans-serif">${c.charAt(0).toUpperCase()+c.slice(1)}</button>
+  `).join('');
+}
+
+function filterProducts(cat){
+  currentFilter=cat;
+  renderFilters();
+  const list=cat==='tous'?products:products.filter(p=>p.cat===cat);
+  renderProducts(list,'allProducts');
+}
+
+function filterAndShow(cat){
+  currentFilter=cat;
+  showPage('boutique');
+  setTimeout(()=>filterProducts(cat),50);
+}
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0);
+  showToast('Ajouté au panier ✓');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  if(page==='boutique'){renderFilters();filterProducts(currentFilter);}
+  if(page==='beaute')renderServices('beauteServices');
+  if(page==='panier')renderCart();
+}
+
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(!cart.length){el.innerHTML='<p style="color:#7A6870;text-align:center;padding:3rem">Votre panier est vide 🛍️</p>';return;}
+  const total=cart.reduce((a,b)=>a+parseInt(b.price.replace(' ',''))*b.qty,0);
+  el.innerHTML=`
+    <div style="max-width:600px">
+      ${cart.map(item=>`
+        <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:#fff;border-radius:8px;margin-bottom:0.8rem;border:1px solid #f0e8ec">
+          <span style="font-size:2.5rem">${item.emoji}</span>
+          <div style="flex:1">
+            <p style="font-weight:500;font-size:0.9rem">${item.name}</p>
+            <p style="color:#7A6870;font-size:0.8rem">${item.price} FCFA × ${item.qty}</p>
+          </div>
+          <button onclick="removeFromCart(${item.id})" style="background:none;border:none;color:#D4758F;cursor:pointer;font-size:1.2rem">✕</button>
+        </div>
+      `).join('')}
+      <div style="background:#2C1A22;color:#fff;border-radius:8px;padding:1.5rem;margin-top:1rem">
+        <div style="display:flex;justify-content:space-between;margin-bottom:1rem">
+          <span>Total</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#C9A96E">${total.toLocaleString()} FCFA</span>
+        </div>
+        <button onclick="checkout()" style="width:100%;background:#D4758F;color:#fff;border:none;padding:14px;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;font-family:'Jost',sans-serif">Commander via WhatsApp</button>
+      </div>
+    </div>
+  `;
+}
+
+function removeFromCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0);
+  renderCart();
+}
+
+function checkout(){
+  const items=cart.map(x=>`- ${x.name} x${x.qty}: ${x.price} FCFA`).join('\n');
+  const total=cart.reduce((a,b)=>a+parseInt(b.price.replace(' ',''))*b.qty,0);
+  const msg=encodeURIComponent(`Bonjour SKN Beauty! Je souhaite commander:\n\n${items}\n\nTotal: ${total.toLocaleString()} FCFA`);
+  window.open(`https://wa.me/221786365541?text=${msg}`,'_blank');
+}
+
+function submitRdv(){
+  const nom=document.getElementById('rdvNom').value;
+  const tel=document.getElementById('rdvTel').value;
+  const soin=document.getElementById('rdvSoin').value;
+  const date=document.getElementById('rdvDate').value;
+  if(!nom||!tel){showToast('Veuillez remplir nom et téléphone');return;}
+  const msg=encodeURIComponent(`Bonjour SKN Beauty! RDV:\nNom: ${nom}\nTél: ${tel}\nSoin: ${soin}\nDate: ${date}`);
+  window.open(`https://wa.me/221786365541?text=${msg}`,'_blank');
+  showToast('Redirection WhatsApp...');
+}
+
+renderProducts(products.slice(0,6),'featuredProducts');
+renderServices('servicesHome');
+renderFilters();
+</script>
+</body>
+</html>
